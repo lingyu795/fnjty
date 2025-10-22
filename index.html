@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>四中共同体反内卷条约</title>
+    <style>
+        :root {
+            --primary-font: 'Noto Serif SC', serif;
+            --accent-color: #ffd166;
+            --header-bg: radial-gradient(circle at 30% 30%, #203a43, #0f2027, #2c5364);
+            --body-bg: radial-gradient(circle at top left, #f5f6fa 0%, #dfe9f3 40%, #fefefe 100%);
+            --text-color: #2e2e2e;
+            --header-text: #ffe66d;
+            --shadow-light: rgba(255, 255, 255, 0.5);
+            --shadow-dark: rgba(0, 0, 0, 0.2);
+            --footer-bg: linear-gradient(135deg, #e0eafc, #cfdef3);
+        }
+
+        /* 全局 */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--primary-font);
+            margin: 0;
+            color: var(--text-color);
+            line-height: 1.8;
+            background: var(--body-bg);
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            position: relative;
+            text-align: center;
+            padding: 140px 20px 100px;
+            background: var(--header-bg);
+            color: #f8f9fa;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: transparent;
+            z-index: 1;
+        }
+
+        /* 星光 */
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: twinkle linear infinite;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0.2;
+                transform: translateY(0) scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: translateY(-15px) scale(1.2);
+            }
+        }
+
+        /* 校徽 */
+        .school-logo {
+            display: block;
+            margin: 0 auto 30px;
+            width: 300px;
+            height: 300px;
+            object-fit: contain;
+            border-radius: 50%;
+            position: relative;
+            z-index: 2;
+            animation: logoDrop 1.5s ease-out forwards, logoPulse 4s ease-in-out infinite;
+        }
+
+        .school-logo::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 230, 109, 0.3) 0%, transparent 70%);
+            box-shadow: 0 0 6px 3px rgba(255, 230, 109, 0.7);
+            z-index: -1;
+            animation: pulseLight 3s ease-in-out infinite;
+        }
+
+        @keyframes logoDrop {
+            0% {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.8);
+            }
+
+            60% {
+                opacity: 1;
+                transform: translateY(10px) scale(1.05);
+            }
+
+            100% {
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes logoPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.03);
+            }
+        }
+
+        @keyframes pulseLight {
+
+            0%,
+            100% {
+                opacity: 0.6;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+        }
+
+        /* 标题 */
+        header h1 {
+            font-size: 3.2em;
+            margin-bottom: 18px;
+            color: var(--header-text);
+            text-shadow: 0 0 15px rgba(255, 230, 109, 0.8), 0 0 35px var(--shadow-light);
+            letter-spacing: 4px;
+            position: relative;
+            z-index: 2;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: glowIn 2s ease forwards;
+            animation-delay: 0.5s;
+        }
+
+        header p {
+            font-size: 1.5em;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px var(--shadow-light);
+            position: relative;
+            z-index: 2;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeSlideUp 2s ease forwards;
+            animation-delay: 1s;
+        }
+
+        @keyframes glowIn {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+                text-shadow: none;
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+                text-shadow: 0 0 25px var(--shadow-light);
+            }
+        }
+
+        @keyframes fadeSlideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Main 内容区 */
+        main {
+            max-width: 940px;
+            margin: 80px auto;
+            padding: 70px 80px;
+        }
+
+        section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-bottom: 40px;
+            padding: 25px 30px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 18px;
+            border: 1px solid rgba(200, 200, 200, 0.3);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        section.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h2 {
+            font-size: 1.8em;
+            color: #30475e;
+            border-left: 8px solid var(--accent-color);
+            padding-left: 14px;
+            margin: 30px 0 20px;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 50px;
+            height: 4px;
+            background: linear-gradient(90deg, #ffd166, #fbc531);
+            border-radius: 2px;
+        }
+
+        p,
+        li {
+            font-size: 1.15em;
+        }
+
+        p {
+            margin: 18px 0;
+            text-indent: 2em;
+        }
+
+        ul {
+            margin-left: 3em;
+            line-height: 1.8;
+        }
+
+        li {
+            margin: 10px 0;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        li::before {
+            content: '✔';
+            position: absolute;
+            left: 0;
+            color: #ffd166;
+            font-size: 1.2em;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            color: #666;
+            padding: 60px 10px 90px;
+            font-size: 1em;
+            background: var(--footer-bg);
+            border-top: 2px solid #dcdcdc;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        footer span {
+            display: block;
+            margin-top: 6px;
+            color: #666;
+        }
+
+        /* 响应式 */
+        @media(max-width:700px) {
+            main {
+                padding: 40px 25px;
+            }
+
+            header h1 {
+                font-size: 2.5em;
+            }
+
+            header p {
+                font-size: 1.1em;
+            }
+
+            .school-logo {
+                width: 240px;
+                height: 240px;
+            }
+
+            .school-logo::after {
+                top: -8px;
+                left: -8px;
+                right: -8px;
+                bottom: -8px;
+            }
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <img src="pn/logo.png" alt="校徽" class="school-logo">
+        <h1>四中共同体反内卷公约</h1>
+        <p>理性学习 · 健康成长 · 团结互助</p>
+    </header>
+    <main>
+        <section>
+            <h2>一、前言</h2>
+            <p>在现代教育环境中，学生间的过度竞争与攀比现象层出不穷，导致学习焦虑、身心失衡与效率下降。为了重拾学习的初心，维护班级的团结与和谐，我们代表八年级三十八班全体成员共同起草本《四中共同体反内卷公约》，旨在倡导理性学习、科学进步、心理健康与互助成长的价值观。
+            </p>
+        </section>
+        <section>
+            <h2>二、公约宗旨</h2>
+            <ul>
+                <li>学习应以效率与理解为核心，而非时长与表面勤奋；</li>
+                <li>竞争应基于自我提升，而非相互攀比；</li>
+                <li>成绩不是唯一标准，成长才是最终目标；</li>
+                <li>团结合作、互帮互助是班级的真正力量。</li>
+            </ul>
+        </section>
+        <section>
+            <h2>三、学习行为准则</h2>
+            <ul>
+                <li>避免无意义的学习内耗，拒绝“卷笔记”“卷作业”的形式主义；</li>
+                <li>少做课外习题，减少班级焦虑；</li>
+                <li>作息规律，不以牺牲睡眠换取学习时间；</li>
+                <li>专注课堂，提高理解力与思维深度；</li>
+                <li>积极分享学习方法，促进知识共建；</li>
+                <li>尊重差异，不以成绩高低论优劣。</li>
+            </ul>
+        </section>
+        <section>
+            <h2>四、班级文化与心理关怀</h2>
+            <p>我们将建设以“温暖、尊重、理性”为核心的班级文化，鼓励同学以积极心态面对挑战，彼此理解、互相支持。面对压力与失败时，勇于倾诉、理性应对，共同维护心理健康与集体荣誉。</p>
+        </section>
+        <section>
+            <h2>五、共同愿景</h2>
+            <p>我们希望通过本公约，让“反内卷”不只是口号，而成为学习生活的共识与行动。让学习回归热爱，让努力更加高效，让班级成为充满信任、互助与温度的集体。</p>
+        </section>
+        <section>
+            <h2>六、承诺宣言</h2>
+            <p>如果您签约，我们八年级三十八班的签约者将自觉遵守本《反内卷公约》，以理性、专注、友善的态度面对学习与成长的每一天，用实际行动创造真正的学习平等与精神自由。</p>
+        </section>
+    </main>
+    <footer>
+        <span>© 2025 综合国家平台 | 玲玉X四中共同体</span>
+        <span>施行日期：2025年10月21日（UTC+8）</span>
+    </footer>
+
+    <script>
+        // 星光
+        (function () {
+            const starCount = 40;
+            const header = document.querySelector('header');
+            const frag = document.createDocumentFragment();
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.top = `${Math.random() * 100}%`;
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.animationDuration = `${2 + Math.random() * 4}s`;
+                star.style.animationDelay = `${Math.random() * 5}s`;
+                const size = 1 + Math.random() * 2;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                frag.appendChild(star);
+            }
+            header.appendChild(frag);
+        })();
+
+        // section渐入
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section');
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in-view');
+                    }
+                });
+            }, { threshold: 0.1 });
+            sections.forEach(s => observer.observe(s));
+            if (sections.length > 0) sections[0].classList.add('in-view');
+        });
+    </script>
+</body>
+
+</html>
